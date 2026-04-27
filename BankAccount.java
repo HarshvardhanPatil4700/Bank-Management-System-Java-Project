@@ -20,15 +20,19 @@ public class BankAccount {
         return this.accBalance;
     }
 
-    public void deposit(int amount) {
+    public void deposit(double amount) {
         accBalance += amount;
     }
 
-    public void withdrawl(int amount) {
+    public void withdraw(double amount) {
         if(accBalance > amount) {
             accBalance -= amount;
         } else{ 
             System.err.println("Insufficient Balance");
         }
     }    
+
+    public String getIfscCode() {
+        return ifscCode;
+    }
 }
