@@ -3,11 +3,13 @@ public class BankAccount {
     private String accHolderName;
     private double accBalance;
     private String ifscCode;
+    private String password;
 
-    public BankAccount(int accNum,String userName,double balance) {
+    public BankAccount(int accNum,String userName,double balance,String passw) {
         this.accountNo = accNum;
         this.accHolderName = userName;
         this.accBalance = balance;
+        this.password = passw;
     }
 
     public int getAccountNo() {
@@ -34,5 +36,10 @@ public class BankAccount {
 
     public String getIfscCode() {
         return ifscCode;
+    }
+
+    public boolean validatePassword(String inputPassw) {
+        return this.password.equals(inputPassw); 
+        // returns true if inputPassw matches Account Password else returns false
     }
 }
